@@ -92,7 +92,7 @@ function story() {
 
     let s = scrollY, shown = -1; const h = new Array(6).fill(0);
     return {
-      resize(w, hh) { view.w = view.h * w / hh; picture.scale.set(view.w, view.h, 1); },
+      resize(w, hh) { view.w = view.h * w / hh; },
       frame(t, dt) {
         s += (scrollY - s) * (1 - Math.exp(-dt * 13)); if (Math.abs(scrollY - s) > vh * 3) s = scrollY;
         for (let i = 0; i < 6; i++) h[i] = clamp((s - tops[i]) / (sizes[i] - vh));
@@ -100,7 +100,8 @@ function story() {
         const m = k ? clamp((s - (tops[k] - vh)) / vh) : 1, q = s / vh, first = k === 0, last = k === 5;
 
         if (k < 2) { const f = clamp((q - 0.4) / 2.2); clip.set(f); const pic = Math.round(f * (clip.frames - 1)) + (t < 20 ? Math.floor(t * 2) / 100 : 0); if (pic !== shown) { shown = pic; map.needsUpdate = true; } } // sending a picture to the GPU is slow: only when it changes, and twice a second while the film is still loading
-        picture.visible = first; slats.visible = !first; uFilm.value = k === 1 ? 1 - ease((m - 0.3) / 0.45) : 0;
+        const open = phone ? ease(q / 0.6) : 1; picture.visible = first && open > 0; picture.scale.set(view.w * open, view.h * open, 1); // on a narrow screen the waiting film is only a stray sliver, so it opens with the scroll
+        slats.visible = !first; uFilm.value = k === 1 ? 1 - ease((m - 0.3) / 0.45) : 0;
         if (!first) forms.place(slats, k, m, h, t);
 
         const born = last ? ease((h[5] - 0.68) / 0.2) : 1; mark.visible = first || (last && born > 0); mark.position.x = first ? -1.1 * ease((q - 0.7) / 0.8) : 0; // the tick leaves the frame as we pass
