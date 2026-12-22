@@ -17,3 +17,17 @@
   .tour__grid{grid-template-columns:1fr 1.1fr;min-height:calc(100svh - var(--head-h))}
   .now{grid-template-columns:1.4fr 1fr;gap:var(--s-8)}
 }
+/* Walk in on film: four real clips, each wiped over the last. Without motion: four pictures with their words. */
+.walk__head{padding-block:var(--s-8) var(--s-6);display:grid;gap:var(--s-4)}
+.walk__view{display:grid;gap:var(--s-7);padding-bottom:var(--s-8)}
+.walk__film{display:none}
+.walk__stop .photo img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.walk__card{--text:var(--ink);--text-2:#45455F;color:var(--text);background:var(--paper);padding:var(--s-5) var(--s-6) var(--s-5) var(--gutter);max-width:min(30rem,78vw)}
+.walk__card p{margin-top:var(--s-2)}.walk__card h3{font-size:var(--t-2)}
+.walk.is-live .walk__run{height:560vh}
+.is-live .walk__view{position:sticky;top:0;height:100vh;height:100svh;padding:0;overflow:clip}
+.is-live .walk__stop{position:absolute;inset:0}
+.is-live .walk__stop :is(.photo,.photo img,.walk__film){position:absolute;inset:0;width:100%;height:100%;max-height:none;margin:0}
+.is-live .walk__film{display:block}
+.is-live .walk__card{position:absolute;left:0;bottom:0}
+@media (max-width:899px){.is-live .walk__card{bottom:5.5rem}}

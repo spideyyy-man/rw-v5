@@ -62,11 +62,12 @@ html[lang=ta] .is-live .ab-phil__list h3{line-height:1.25;letter-spacing:0}
   .ab-scale__m{position:absolute;left:0;top:-.4rem;width:3px;height:1.4rem;background:var(--red)}
 }
 
-/* Messages */
-.ab-msg{display:grid;gap:var(--s-6) var(--s-8);align-items:center}
-.ab-msg__text h2{max-width:13ch}
-.ab-msg__body{margin-block:var(--s-6);padding-block:var(--s-5);border-block:1.5px solid var(--line);font-size:var(--t-lede);line-height:1.55;max-width:44ch}
-@media (min-width:900px){.ab-msg{grid-template-columns:.8fr 1.4fr}.ab-msg--flip{grid-template-columns:1.4fr .8fr}.ab-msg--flip .photo{order:2}}
+/* Vision and mission: words and pictures cross over */
+.ab-aims{display:grid;gap:var(--s-6) var(--s-8);align-items:center}
+.ab-aims .photo img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.ab-aims__t{margin-top:var(--s-5);font:500 var(--t-3)/1.4 var(--f-display);max-width:30ch}
+@media (min-width:900px){.ab-aims{grid-template-columns:1fr 1fr;row-gap:var(--s-8)}}
+@media (max-width:899px){.ab-aims>.photo:nth-child(3){order:4}}
 
 /* Leadership */
 .ab-lead__head,.ab-why__head{display:grid;gap:var(--s-4) var(--s-7);align-items:end}
