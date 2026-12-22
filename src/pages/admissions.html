@@ -13,7 +13,7 @@
       <div><dt data-ta="வகுப்புகள்">Classes</dt><dd data-ta="LKG முதல் 10ஆம் வகுப்பு வரை">{{school.classes}}</dd></div>
       <div><dt data-ta="பாடத்திட்டம்">Curriculum</dt><dd data-ta="தமிழ்நாடு மெட்ரிகுலேஷன்">{{school.curriculum}}</dd></div>
       <div><dt data-ta="பள்ளி நேரம்">School hours</dt><dd>{{school.hours}}</dd></div>
-      <div><dt data-ta="சேர்க்கைத் தேதிகள்">Admission dates</dt><dd><x-fact k="admissions.dates" label="Ask the office" ta="அலுவலகத்திடம் கேளுங்கள்"></dd></div>
+      <div><dt data-ta="சேர்க்கைத் தேதிகள்">Admission dates</dt><dd><x-fact k="admissions.dates"></dd></div>
     </dl>
   </div>
 </section>
@@ -26,7 +26,7 @@
       <p class="lede" data-api-only hidden data-ta="உங்கள் விவரங்கள் பள்ளி அலுவலகத்துக்குச் செல்லும்.">Your details go to the school office.</p>
       <p data-ta="பேசுவது எளிதா? பள்ளி நேரத்தில் அழையுங்கள்.">Prefer to talk? Call during school hours.</p>
       <p><a class="enq__tel" href="tel:{{school.tel}}">{{school.phone}}</a></p>
-      <p class="small muted"><x-fact k="admissions.replyTime" label="how soon the office replies" ta="அலுவலகம் பதில் தரும் நேரம்"></p>
+      <p class="small muted"><x-fact k="admissions.replyTime"></p>
     </div>
     <form class="enq__form" id="enquiry-form" novalidate data-endpoint="{{school.enquiryEndpoint}}" data-whatsapp="{{school.whatsapp}}" data-email="{{school.email}}">
       <div class="enq__summary" data-summary tabindex="-1" role="alert" hidden><h3></h3><ul></ul></div>
@@ -83,9 +83,9 @@
     </div>
     <div class="classes"><div class="classes__stage"><h3 data-ta="மழலையர்">Kindergarten</h3><ul class="plain"><li><a class="mono" href="#enquiry" data-class="LKG" data-ta="LKG">LKG</a></li><li><a class="mono" href="#enquiry" data-class="UKG" data-ta="UKG">UKG</a></li></ul></div><div class="classes__stage"><h3 data-ta="தொடக்கநிலை">Primary</h3><ul class="plain"><li><a class="mono" href="#enquiry" data-class="Grade 1" data-ta="1ஆம் வகுப்பு">Grade 1</a></li><li><a class="mono" href="#enquiry" data-class="Grade 2" data-ta="2ஆம் வகுப்பு">Grade 2</a></li><li><a class="mono" href="#enquiry" data-class="Grade 3" data-ta="3ஆம் வகுப்பு">Grade 3</a></li><li><a class="mono" href="#enquiry" data-class="Grade 4" data-ta="4ஆம் வகுப்பு">Grade 4</a></li><li><a class="mono" href="#enquiry" data-class="Grade 5" data-ta="5ஆம் வகுப்பு">Grade 5</a></li></ul></div><div class="classes__stage"><h3 data-ta="நடுநிலை">Middle</h3><ul class="plain"><li><a class="mono" href="#enquiry" data-class="Grade 6" data-ta="6ஆம் வகுப்பு">Grade 6</a></li><li><a class="mono" href="#enquiry" data-class="Grade 7" data-ta="7ஆம் வகுப்பு">Grade 7</a></li><li><a class="mono" href="#enquiry" data-class="Grade 8" data-ta="8ஆம் வகுப்பு">Grade 8</a></li></ul></div><div class="classes__stage"><h3 data-ta="உயர்நிலை">Secondary</h3><ul class="plain"><li><a class="mono" href="#enquiry" data-class="Grade 9" data-ta="9ஆம் வகுப்பு">Grade 9</a></li><li><a class="mono" href="#enquiry" data-class="Grade 10" data-ta="10ஆம் வகுப்பு">Grade 10</a></li></ul></div></div>
     <dl class="adm-list">
-      <div><dt data-ta="ஒவ்வொரு வகுப்புக்கும் வயது">Age for each class</dt><dd><x-fact k="admissions.age" label="The office confirms the right class for every child." ta="ஒவ்வொரு குழந்தைக்கும் ஏற்ற வகுப்பை அலுவலகம் உறுதிப்படுத்தும்."></dd></div>
-      <div><dt data-ta="கட்டணம்">Fees</dt><dd><x-fact k="admissions.fees" label="Ask the office for your child's class." ta="உங்கள் குழந்தையின் வகுப்புக்கு அலுவலகத்திடம் கேளுங்கள்."></dd></div>
-      <div><dt data-ta="சேர்க்கை விதிமுறைகள்">Admission policy</dt><dd><x-fact k="admissions.policy" label="The school will publish it here." ta="பள்ளி இதை இங்கே வெளியிடும்."></dd></div>
+      <div><dt data-ta="ஒவ்வொரு வகுப்புக்கும் வயது">Age for each class</dt><dd><x-fact k="admissions.age"></dd></div>
+      <div><dt data-ta="கட்டணம்">Fees</dt><dd><x-fact k="admissions.fees"></dd></div>
+      <div><dt data-ta="சேர்க்கை விதிமுறைகள்">Admission policy</dt><dd><x-fact k="admissions.policy"></dd></div>
     </dl>
   </div>
 </section>
@@ -105,9 +105,9 @@
 <section class="section" data-tone="white" aria-labelledby="doc-h">
   <div class="wrap adm-two">
     <h2 id="doc-h" data-ta="தேவையான ஆவணங்கள்">Required documents</h2>
-    <div class="slot stack">
-      <p><x-fact k="admissions.documents" label="The school's official list goes here." ta="பள்ளியின் அதிகாரப்பூர்வப் பட்டியல் இங்கே இடம்பெறும்."></p>
-      <p data-ta="அதுவரை, வருவதற்கு முன் எவற்றைக் கொண்டு வர வேண்டும் என்று அலுவலகத்திடம் கேளுங்கள்.">Until then, please ask the office what to bring before you come.</p>
+    <div class="stack">
+      <p><x-fact k="admissions.documents"></p>
+      <p data-ta="வருவதற்கு முன், ரைட்வேயின் சொந்தப் பட்டியலை அலுவலகத்திடம் கேளுங்கள்.">Ask the office for Rightway's own list before you come.</p>
       <p><a href="https://wa.me/{{school.whatsapp}}?text=Hello%20Rightway%2C%20which%20documents%20do%20I%20need%20for%20admission%3F" data-ta="ஆவணங்கள் பற்றி வாட்ஸ்அப்பில் கேளுங்கள்">Ask about documents on WhatsApp</a></p>
     </div>
   </div>
@@ -120,7 +120,7 @@
       <h2 id="visit-h" data-ta="பள்ளிக்கு வாருங்கள்">Visit the school</h2>
       <p class="lede" data-ta="பள்ளியைச் சுற்றிப் பாருங்கள்; உங்கள் கேள்விகளை அலுவலகத்திடம் கேளுங்கள்.">See the school for yourself and put your questions to the office.</p>
       <address>{{school.address}}</address>
-      <p><x-fact k="admissions.visitTimes" label="visiting times. Please call before you come." ta="பார்வை நேரம். வருவதற்கு முன் அழையுங்கள்."></p>
+      <p><x-fact k="admissions.visitTimes"></p>
       <p class="cluster"><a class="btn" href="{{school.maps}}" target="_blank" rel="noopener"><x-icon n="pin"> <span data-ta="வழி காட்டு">Get directions</span></a></p>
     </div>
   </div>
@@ -133,7 +133,7 @@
       <div><dt data-ta="தொலைபேசி">Phone</dt><dd><a href="tel:{{school.tel}}">{{school.phone}}</a></dd></div>
       <div><dt data-ta="வாட்ஸ்அப்">WhatsApp</dt><dd><a href="https://wa.me/{{school.whatsapp}}">{{school.phone}}</a></dd></div>
       <div><dt data-ta="மின்னஞ்சல்">Email</dt><dd><a class="break" href="mailto:{{school.email}}">{{school.email}}</a></dd></div>
-      <div><dt data-ta="அலுவலக நேரம்">Office hours</dt><dd><x-fact k="admissions.officeHours" label="School hours are {{school.hours}}." ta="பள்ளி நேரம் {{school.hours}}."></dd></div>
+      <div><dt data-ta="அலுவலக நேரம்">Office hours</dt><dd><x-fact k="admissions.officeHours"></dd></div>
     </dl>
   </div>
 </section>

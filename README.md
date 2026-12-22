@@ -7,11 +7,14 @@ From `D:\RW`:
 
     node .claude/skills/scroll-craft/scripts/serve.mjs --root v5 --port 4900
 
+Or, with only this folder, run `npx serve -l 4900` inside it.
+
 Then open http://localhost:4900/. Useful endings for an address: `?lang=ta` (Tamil), `?no3d=1` (no 3D), `?intro=1` (replay the Home opening).
 
 ## Change a fact
 Every school fact is in `school.json`. Edit it, then run `node lab/build.mjs` from `v5`.
 
+- `{ "value": "English", "ta": "Tamil" }` gives a fact in both languages.
 - `null` shows a "To be confirmed" label on the site.
 - `{ "value": "...", "provisional": true }` shows the value with a "Provisional" label. Remove the wrapper once the school confirms it.
 
@@ -35,7 +38,8 @@ With the server running, from `v5`:
 `node lab/shot.cjs <page>` takes screenshots. `CONTRACT.md` holds the rules for anyone building on this.
 
 ## Before going live
-- Fill in or remove everything marked "To be confirmed" or "Provisional".
+- Replace the "ask the office" answers in `school.json` with the real details: admission dates, fees, ages, documents, medium, languages, class size, Arabic and Hifz classes, activity days and coaches.
+- Confirm the Principal's name, the WhatsApp number, and that the vision and mission are the school's own wording.
 - Have a native writer check the Tamil, and an Arabic teacher check the verse and Arabic words on Islamic Education.
 - Have the privacy page reviewed by a lawyer, and keep a written record of consent for the children shown.
 - Tell the web host to use `404.html` for missing pages.

@@ -89,11 +89,8 @@ html[lang=ta] .album__empty-line{line-height:1.35;letter-spacing:0}
 .is-filtered .year__head .lede{display:none}
 .is-filtered .year__head h2{font-size:var(--t-1)}
 
-/* Still to come, and permission */
+/* Share pictures, and permission */
 .care__grid{display:grid;gap:clamp(2rem,4vw,4rem);grid-template-columns:minmax(0,1fr)}
-.care__slots{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
-.care__slots .slot{min-height:9rem;border-color:var(--input);display:flex;flex-direction:column;justify-content:flex-end;gap:.35rem}
-.care__slots a{padding-block:.55rem}
 .care__note{border-top:2px solid var(--ink);padding-top:clamp(2rem,4vw,4rem);max-width:60rem}
 .care__note p{max-width:56ch}.care__note .cluster{margin-top:1.5rem}
 

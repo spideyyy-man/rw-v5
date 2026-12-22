@@ -41,7 +41,7 @@ function fact(a, page) {
   const v = get(a.k);
   if (v === undefined) throw new Error(`${page}: unknown fact "${a.k}"`);
   if (v === null) return `<span class="tbc" data-fact="${a.k}"><span class="tbc__tag" data-ta="பள்ளி உறுதி செய்ய வேண்டும்">To be confirmed</span> <span${a.ta ? ` data-ta="${esc(a.ta)}"` : ''}>${esc(a.label || '')}</span></span>`;
-  if (typeof v === 'object') return `<span data-fact="${a.k}">${esc(v.value)}</span>${v.provisional ? ' <span class="tbc__tag" data-ta="தற்காலிகம்">Provisional</span>' : ''}`;
+  if (typeof v === 'object') return `<span data-fact="${a.k}"${v.ta ? ` data-ta="${esc(v.ta)}"` : ''}>${esc(v.value)}</span>${v.provisional ? ' <span class="tbc__tag" data-ta="தற்காலிகம்">Provisional</span>' : ''}`;
   return `<span data-fact="${a.k}">${esc(v)}</span>`;
 }
 const stroke = (a) => `<svg class="stroke stroke--${a.k} ${a.class || ''}" viewBox="${BOX[a.k]}" aria-hidden="true" focusable="false"><path d="${STROKES[a.k]}"/></svg>`;

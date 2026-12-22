@@ -64,16 +64,9 @@ html[lang=ta] .is-live .ab-phil__list h3{line-height:1.25;letter-spacing:0}
 
 /* Messages */
 .ab-msg{display:grid;gap:var(--s-6) var(--s-8);align-items:center}
-.ab-portrait{position:relative;display:grid;align-content:end;aspect-ratio:4/5;max-height:34rem;width:100%;overflow:hidden;background:var(--blue-soft);padding:var(--s-4);border-color:var(--input)}
-.ab-portrait .stroke{position:absolute;inset:8% 10% 22%;width:80%;height:70%;opacity:.9}
-.ab-portrait p{position:relative;font-size:var(--t-small)}
-.ab-msg--flip .ab-portrait{background:var(--red-soft)}
 .ab-msg__text h2{max-width:13ch}
 .ab-msg__body{margin-block:var(--s-6);padding-block:var(--s-5);border-block:1.5px solid var(--line);font-size:var(--t-lede);line-height:1.55;max-width:44ch}
-.ab-msg__body .tbc__tag{margin-right:.4rem}
-.ab-msg__by{font-size:1.125rem}.ab-msg__by b{font:600 var(--t-3)/1.2 var(--f-display)}
-@media (min-width:900px){.ab-msg{grid-template-columns:.8fr 1.4fr}.ab-msg--flip{grid-template-columns:1.4fr .8fr}.ab-msg--flip .ab-portrait{order:2}}
-@media (max-width:899px){.ab-portrait{max-width:20rem}}
+@media (min-width:900px){.ab-msg{grid-template-columns:.8fr 1.4fr}.ab-msg--flip{grid-template-columns:1.4fr .8fr}.ab-msg--flip .photo{order:2}}
 
 /* Leadership */
 .ab-lead__head,.ab-why__head{display:grid;gap:var(--s-4) var(--s-7);align-items:end}
@@ -82,7 +75,7 @@ html[lang=ta] .is-live .ab-phil__list h3{line-height:1.25;letter-spacing:0}
 .ab-lead li{display:grid;grid-template-columns:5rem 1fr;gap:var(--s-3) var(--s-5);align-items:center;padding-block:var(--s-5);border-top:1.5px solid var(--line)}
 .ab-lead li:last-child{border-bottom:1.5px solid var(--line)}
 .ab-lead li>p{grid-column:2;color:var(--text-2)}.ab-lead h3+p{color:var(--text-2)}
-.ab-lead__pic{display:grid;place-items:center;width:5rem;aspect-ratio:4/5;padding:.8rem;border-color:var(--input)}.ab-lead__pic .stroke{width:100%;height:100%;min-width:0;min-height:0}
+.ab-lead__pic{display:grid;place-items:center;width:5rem;aspect-ratio:4/5;padding:.8rem}.ab-lead__pic .stroke{width:100%;height:100%;min-width:0;min-height:0}
 @media (min-width:900px){.ab-lead li{grid-template-columns:5rem 1fr 1fr}.ab-lead li>p{grid-column:3}}
 
 /* Why: four pictures that slide level and read as one */
