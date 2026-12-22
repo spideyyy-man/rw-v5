@@ -1,0 +1,19 @@
+.tour{overflow:clip}
+.tour__grid{display:grid;gap:var(--s-6);align-items:center;padding-block:var(--s-6) var(--s-8)}
+.tour h1{font-size:clamp(2.75rem,1rem + 6vw,7rem)}
+.tour__soon{font:600 var(--t-2)/1.1 var(--f-display);letter-spacing:-.03em}
+.tour__plan{width:100%;max-height:68vh;overflow:visible}
+.tour__plan path{fill:none;stroke:#fff;vector-effect:non-scaling-stroke}
+.tour__plan .line{stroke-width:2.5}
+.tour__plan .guide{stroke-width:1;opacity:.45}
+#campus-tour-mount:empty{display:none}
+#campus-tour-mount{height:calc(100svh - var(--head-h))}
+.now{display:grid;gap:var(--s-6);margin-top:var(--s-6)}
+.now__photo img{aspect-ratio:16/9}
+.now__list li{padding-block:var(--s-5);border-top:1px solid var(--line)}
+.now__list a{display:inline-block;padding-block:.5rem}
+.now__list p{color:var(--text-2);max-width:40ch}
+@media (min-width:900px){
+  .tour__grid{grid-template-columns:1fr 1.1fr;min-height:calc(100svh - var(--head-h))}
+  .now{grid-template-columns:1.4fr 1fr;gap:var(--s-8)}
+}
