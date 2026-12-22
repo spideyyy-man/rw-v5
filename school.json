@@ -1,0 +1,34 @@
+{
+  "_readme": "The school's facts, in one place. Edit a value, then run: node lab/build.mjs. A value of null shows a clearly marked 'to be confirmed' placeholder on the site. Wrap provisional values as {\"value\": \"...\", \"provisional\": true}.",
+  "name": "Rightway Matriculation School",
+  "founded": "2011",
+  "trust": "Alhidhaya Educational Trust",
+  "phone": "+91 77080 50500",
+  "tel": "+917708050500",
+  "whatsapp": "917708050500",
+  "email": "rightwayislamicschool@gmail.com",
+  "address": "Flat No. 93, 94, 95, Rightway 2nd Street, Nethaji Nagar, Avaniyapuram, Madurai 625012, Tamil Nadu",
+  "maps": "https://www.google.com/maps/search/?api=1&query=Rightway%202nd%20Street%2C%20Nethaji%20Nagar%2C%20Avaniyapuram%2C%20Madurai%20625012",
+  "hours": "8:50 AM – 4:10 PM",
+  "classes": "LKG to Grade 10",
+  "curriculum": "Tamil Nadu Matriculation",
+  "instagram": "https://www.instagram.com/rightway_islamic_school",
+  "youtube": "https://www.youtube.com/@rightwayislamicschool-madurai",
+  "channel": "https://whatsapp.com/channel/0029VbBDHnt1NCrNDB7fKv2E",
+  "enquiryEndpoint": null,
+  "correspondent": { "name": "Haroun Rasheed", "message": null, "bio": null },
+  "principal": { "name": { "value": "Hameetha", "provisional": true }, "message": null, "bio": null },
+  "leadership": {
+    "secretary": { "name": null, "bio": null },
+    "treasurer": { "name": null, "bio": null }
+  },
+  "admissions": {
+    "dates": null, "fees": null, "age": null, "documents": null, "policy": null,
+    "officeHours": null, "visitTimes": null, "replyTime": null, "feeContact": null
+  },
+  "academics": { "languages": null, "medium": null, "subjects": null, "classSize": null, "laboratories": null, "assessment": null },
+  "islamic": { "programme": null, "hifz": null, "arabicClasses": null, "teachers": null },
+  "extracurricular": { "currentList": null, "schedule": null, "coaches": null },
+  "lifeSkills": { "programme": null },
+  "privacy": { "fiduciary": null, "retention": null, "contact": null, "updated": null }
+}
