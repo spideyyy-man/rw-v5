@@ -89,7 +89,7 @@
     </dl>
   </div>
 </section>
-
+<x-fees>
 <section class="section" data-tone="blue" aria-labelledby="how-h">
   <div class="wrap">
     <h2 id="how-h" data-ta="சேர்க்கை எப்படி நடக்கிறது">How admission works</h2>
@@ -106,7 +106,12 @@
   <div class="wrap adm-two">
     <h2 id="doc-h" data-ta="தேவையான ஆவணங்கள்">Required documents</h2>
     <div class="stack">
-      <p><x-fact k="admissions.documents"></p>
+      <p data-ta="பொதுவாகப் பள்ளிகள் கேட்பவை:">Schools usually ask for:</p>
+      <ul class="plain docs">
+        <li><x-stroke k="tick"><span data-ta="குழந்தையின் பிறப்புச் சான்றிதழ்">Your child's birth certificate</span></li>
+        <li><x-stroke k="tick"><span data-ta="பாஸ்போர்ட் அளவு புகைப்படங்கள்">Passport-size photographs</span></li>
+        <li><x-stroke k="tick"><span data-ta="வேறு பள்ளியிலிருந்து மாறினால், மாற்றுச் சான்றிதழ்">The transfer certificate, if your child is changing schools</span></li>
+      </ul>
       <p data-ta="வருவதற்கு முன், ரைட்வேயின் சொந்தப் பட்டியலை அலுவலகத்திடம் கேளுங்கள்.">Ask the office for Rightway's own list before you come.</p>
       <p><a href="https://wa.me/{{school.whatsapp}}?text=Hello%20Rightway%2C%20which%20documents%20do%20I%20need%20for%20admission%3F" data-ta="ஆவணங்கள் பற்றி வாட்ஸ்அப்பில் கேளுங்கள்">Ask about documents on WhatsApp</a></p>
     </div>

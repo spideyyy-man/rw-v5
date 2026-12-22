@@ -43,10 +43,6 @@
       "value": "Tell the office your child's date of birth, and they will confirm the right class.",
       "ta": "உங்கள் குழந்தையின் பிறந்த தேதியைச் சொல்லுங்கள்; ஏற்ற வகுப்பை அலுவலகம் உறுதிப்படுத்தும்."
     },
-    "documents": {
-      "value": "Schools usually ask for the child's birth certificate, passport-size photographs and, if your child is changing schools, the transfer certificate.",
-      "ta": "பொதுவாகப் பள்ளிகள் கேட்பவை: குழந்தையின் பிறப்புச் சான்றிதழ், பாஸ்போர்ட் அளவு புகைப்படங்கள், வேறு பள்ளியிலிருந்து மாறினால் மாற்றுச் சான்றிதழ்."
-    },
     "policy": {
       "value": "Admission follows four steps: enquiry, visit, application and confirmation. The office will explain the rules for your child's class.",
       "ta": "சேர்க்கை நான்கு படிகளில் நடக்கிறது: விசாரணை, வருகை, விண்ணப்பம், உறுதிப்படுத்தல். உங்கள் குழந்தையின் வகுப்புக்கான விதிமுறைகளை அலுவலகம் விளக்கும்."
@@ -62,7 +58,8 @@
     "replyTime": {
       "value": "If your question is urgent, calling is the quickest way.",
       "ta": "அவசரமான கேள்வி என்றால், அழைப்பதே விரைவான வழி."
-    }
+    },
+    "feeTable": null
   },
   "academics": {
     "subjects": {
@@ -84,8 +81,8 @@
   },
   "islamic": {
     "programme": {
-      "value": "Qur'an, hadith and Arabic are part of school life. The office can tell you what is taught in your child's class.",
-      "ta": "குர்ஆன், ஹதீஸ், அரபு ஆகியவை பள்ளி வாழ்க்கையின் பகுதி. உங்கள் குழந்தையின் வகுப்பில் கற்பிக்கப்படுவதை அலுவலகம் தெரிவிக்கும்."
+      "value": "The office can tell you what your child's class is taught, from Qur'an reading to hadith.",
+      "ta": "குர்ஆன் வாசிப்பு முதல் ஹதீஸ் வரை, உங்கள் குழந்தையின் வகுப்பில் கற்பிக்கப்படுவதை அலுவலகம் தெரிவிக்கும்."
     },
     "arabicClasses": {
       "value": "Ask the office which classes learn Arabic this year.",
@@ -100,12 +97,6 @@
     "schedule": {
       "value": "Ask the office which activities are open to your child's class this year, on which days, and who coaches them.",
       "ta": "இந்த ஆண்டு உங்கள் குழந்தையின் வகுப்புக்கு எந்தச் செயல்பாடுகள், எந்த நாட்களில், யார் பயிற்சி தருகிறார்கள் என்று அலுவலகத்திடம் கேளுங்கள்."
-    }
-  },
-  "lifeSkills": {
-    "programme": {
-      "value": "Life skills grow in everyday school life: speaking to an audience, explaining a project, moving as a team and reading independently.",
-      "ta": "வாழ்க்கைத் திறன்கள் அன்றாடப் பள்ளி வாழ்க்கையில் வளர்கின்றன: அவையில் பேசுதல், ஒரு செயல்திட்டத்தை விளக்குதல், குழுவாகச் செயல்படுதல், தாமாகவே வாசித்தல்."
     }
   },
   "privacy": {

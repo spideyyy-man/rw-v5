@@ -54,8 +54,6 @@ html[lang=ta] .ls-panel h2{line-height:1.25;letter-spacing:0}
 .ls-real__head{display:grid;gap:var(--s-4);margin-bottom:var(--s-7)}
 .ls-real__grid{display:grid;gap:var(--s-6)}
 .ls-real .photo img{aspect-ratio:16/9}
-.ls-how{margin-top:var(--s-7);max-width:60ch;color:var(--text-2)}
-.ls-how .tbc__tag{margin-right:.4rem}
 @media (min-width:900px){.ls-real__head{grid-template-columns:1.2fr 1fr;align-items:end}.ls-real__grid{grid-template-columns:repeat(12,1fr);gap:var(--s-7) var(--s-6);align-items:start}.ls-real__a{grid-column:1/8}.ls-real__b{grid-column:8/13;margin-top:6rem}.ls-real__c{grid-column:1/6}.ls-real__d{grid-column:6/13;margin-top:-1rem}}
 .ls-end h2{max-width:18ch}.ls-end h2 span{display:block}.ls-end h2 span+span{margin-top:.35em}
 @media (min-width:900px){.ls-panel h2{font-size:clamp(2.75rem,4.8vw,5.5rem)}}

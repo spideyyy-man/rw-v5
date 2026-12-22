@@ -18,6 +18,8 @@ Every school fact is in `school.json`. Edit it, then run `node lab/build.mjs` fr
 - `null` shows a "To be confirmed" label on the site.
 - `{ "value": "...", "provisional": true }` shows the value with a "Provisional" label. Remove the wrapper once the school confirms it.
 
+**Fees:** `admissions.feeTable` in `school.json` is `null`, so the site tells parents to ask the office. Put the real figures there, in the shape of `lab/fees.sample.json`, and a fee table appears. The figures in that sample file are made up: they show only on http://localhost:4900/admissions.sample.html and are never published.
+
 Page text is in `src/pages/`; the header and footer are in `src/layout.html`. Never edit the `.html` files directly in `v5/`: the build overwrites them. Tamil sits beside the English in `data-ta="..."`.
 
 ## Connect the enquiry form

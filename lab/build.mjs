@@ -44,6 +44,12 @@ function fact(a, page) {
   if (typeof v === 'object') return `<span data-fact="${a.k}"${v.ta ? ` data-ta="${esc(v.ta)}"` : ''}>${esc(v.value)}</span>${v.provisional ? ' <span class="tbc__tag" data-ta="தற்காலிகம்">Provisional</span>' : ''}`;
   return `<span data-fact="${a.k}">${esc(v)}</span>`;
 }
+/** Fee table. Real figures come from school.json; made-up ones only ever reach admissions.sample.html, which git ignores. */
+function fees(f, sample) {
+  if (!f) return '';
+  const rs = (n) => '₹' + n.toLocaleString('en-IN');
+  return `<section class="section" id="fees" data-tone="grey" aria-labelledby="fee-h"><div class="wrap"><h2 id="fee-h" data-ta="கட்டணம்">Fees</h2>${sample ? '<p class="fees__sample" data-ta="மாதிரி எண்கள் மட்டும். இவை ரைட்வே பள்ளியின் கட்டணம் அல்ல.">Sample figures only. These are not Rightway\'s fees.</p>' : ''}<table class="fees"><thead><tr><th scope="col" data-ta="நிலை">Stage</th><th scope="col" data-ta="சேர்க்கை (ஒரு முறை)">Admission, once</th><th scope="col" data-ta="ஒரு பருவம்">Each term</th><th scope="col" data-ta="முதல் ஆண்டு">First year, ${f.terms} terms</th></tr></thead><tbody>${f.rows.map((r) => `<tr><th scope="row" data-ta="${esc(r.ta)}">${esc(r.stage)}</th><td>${rs(r.admission)}</td><td>${rs(r.term)}</td><td>${rs(r.admission + f.terms * r.term)}</td></tr>`).join('')}</tbody></table></div></section>`;
+}
 const stroke = (a) => `<svg class="stroke stroke--${a.k} ${a.class || ''}" viewBox="${BOX[a.k]}" aria-hidden="true" focusable="false"><path d="${STROKES[a.k]}"/></svg>`;
 const icon = (a) => `<svg class="icon ${a.class || ''}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONS[a.n]}</svg>`;
 
@@ -69,6 +75,8 @@ for (const page of want.length ? want : all) {
     .replace('<!--MAIN-->', () => src.slice(m[0].length).trim()).replace('<!--CSS-->', css).replace('<!--JS-->', js)
     .replaceAll('{{title}}', esc(meta.title)).replaceAll('{{desc}}', esc(meta.desc)).replaceAll('{{page}}', page).replaceAll('{{tone}}', meta.tone || 'paper');
   html = html.replace(new RegExp(`(<a\\b[^>]*href="${page}\\.html")(?=[^>]*data-nav)`, 'g'), '$1 aria-current="page"');
-  fs.writeFileSync(path.join(ROOT, `${page}.html`), expand(html, page));
+  const real = school.admissions.feeTable;
+  fs.writeFileSync(path.join(ROOT, `${page}.html`), expand(html.replace('<x-fees>', () => fees(real)), page));
+  if (page === 'admissions' && !real && fs.existsSync(path.join(ROOT, 'lab/fees.sample.json'))) fs.writeFileSync(path.join(ROOT, 'admissions.sample.html'), expand(html.replace('<x-fees>', () => fees(JSON.parse(read('lab/fees.sample.json')), true)), page));
   console.log('built', page);
 }

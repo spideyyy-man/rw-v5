@@ -115,7 +115,10 @@ html[lang=ta] .live .kw{font-size:min(11vw,24svh);line-height:1.25;letter-spacin
 .list__rows>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:.25rem 2rem;align-items:baseline;padding:1.15rem 0;border-top:1px solid var(--line)}
 .list__rows dt{font:600 var(--t-2)/1.1 var(--f-display);letter-spacing:-.03em}.list__rows dd{font-size:var(--t-lede);color:var(--text-2);line-height:1.45}
 .list__ask{border-top:1px solid var(--line);padding-top:1.5rem;max-width:60ch}
-.list__national{margin-top:var(--s-8);font:500 var(--t-3)/1.35 var(--f-display);max-width:34ch}
+.list__national{margin-top:var(--s-8)}
+.list__national ul{margin-top:var(--s-5)}
+.list__national li{padding-block:var(--s-3);border-top:3px solid var(--blue);color:var(--blue);font:600 var(--t-1)/1.05 var(--f-display);letter-spacing:-.035em}
+html[lang=ta] .list__national li{line-height:1.35;letter-spacing:0;font-size:var(--t-2)}
 .endband .wrap{position:relative}
 
 @media (max-width:899px){
