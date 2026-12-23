@@ -100,6 +100,7 @@ html.intro-wait::before{content:"";position:fixed;inset:0;z-index:90;background:
 .brief__pics{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-4)}.brief__pics .photo:first-child{grid-column:1/-1}
 .brief__pics .photo img{width:100%;aspect-ratio:4/3;object-fit:cover}.brief__pics .photo:first-child img{aspect-ratio:16/9}
 .brief__list{margin-block:var(--s-6)}
-.brief__list>div{display:grid;grid-template-columns:8.5rem 1fr;gap:var(--s-4);align-items:baseline;padding-block:var(--s-4);border-top:1px solid var(--line)}
+.brief__list>div{position:relative;display:grid;grid-template-columns:8.5rem 1fr;gap:var(--s-4);align-items:baseline;padding-block:var(--s-4);border-top:1px solid var(--line)}
 .brief__list dt{color:var(--text-2);font-size:var(--t-small)}.brief__list dd{font:600 var(--t-3)/1.25 var(--f-display);letter-spacing:-.015em}
 @media (min-width:900px){.brief__grid{grid-template-columns:1.15fr 1fr}}
+.brief__list>div::before{content:"";position:absolute;inset:-1px 0 auto;height:3px;background:var(--blue);transform:scaleX(var(--on,1));transform-origin:left}

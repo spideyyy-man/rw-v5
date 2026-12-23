@@ -162,3 +162,5 @@ if (reduced) {
   martialArts(); sports(); science(); theatre(); together();
   if (location.hash) document.fonts.ready.then(() => $(location.hash)?.scrollIntoView());
 }
+/* national level: the line over each is drawn */
+if (!reduced) $$('.list__national li').forEach((li) => gsap.fromTo(li, { '--on': 0 }, { '--on': 1, ease: 'power1.out', scrollTrigger: { trigger: li, start: 'top 95%', end: 'top 60%', scrub: 0.5 } }));

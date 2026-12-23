@@ -92,3 +92,5 @@ mm.add(`${MQ.motion} and ${MQ.phone}`, () => {
   gsap.fromTo(ringEl, { '--line': 0 }, { '--line': 1, ease: 'none', scrollTrigger: { trigger: ringEl, start: 'top 70%', end: 'bottom 70%', scrub: 0.4 } });
 });
 ScrollTrigger.refresh();
+/* vision and mission: each picture opens from the side its words are on */
+if (!reduced) gsap.utils.toArray('.ab-aims img').forEach((im, i) => gsap.fromTo(im, { clipPath: i ? 'inset(0% 0% 0% 100%)' : 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'power2.out', scrollTrigger: { trigger: im.closest('.photo'), start: 'top 92%', end: 'top 40%', scrub: 0.5 } }));

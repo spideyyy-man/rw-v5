@@ -5,6 +5,9 @@ import { reduced, saveData } from './site.js';
 
 export const BRAND = { blue: 0x0000ff, red: 0xff0000, ink: 0x06062b, night: 0x04041c, paper: 0xf4f4f6, grey: 0xe6e6e9, white: 0xffffff };
 
+const loaded = new Promise((go) => { if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true }); });
+let line = loaded;
+
 /**
  * stage(hostEl, setup, options) → { invalidate(), destroy(), ready }
  * setup({ THREE, scene, camera, renderer, host, reduced, phone, invalidate }) returns
@@ -45,6 +48,10 @@ export function stage(host, setup, { fov = 32, maxDpr = 1.5, shadows = false, en
       if (env) { // soft studio light. Its shaders build in the background first, against the same kind of target they will draw to
         const g = new THREE.PMREMGenerator(renderer), room = new THREE.RoomEnvironment(); g._setSize(256); // private calls: recheck when the vendored three changes
         renderer.setRenderTarget(g._getSourceTarget(true)); const built = renderer.compileAsync(room, camera); renderer.setRenderTarget(null); await built; if (dead) return;
+        const filters = new THREE.Scene(), draw = g._cubeMapGenerator, target = g._allocateTarget(); // the two lighting filters too: built on first use, they froze the page for a third of a second
+        g._cubeMapGenerator = { render: (t, level, m) => { if (!filters.children.some((c) => c.material === m)) filters.add(new THREE.Mesh(new THREE.BoxGeometry(), m)); } };
+        g._applyPMREM(target); g._cubeMapGenerator = draw;
+        renderer.setRenderTarget(target); const filtersBuilt = renderer.compileAsync(filters, camera); renderer.setRenderTarget(null); await filtersBuilt; target.dispose(); if (dead) return;
         scene.environment = g.fromScene(room).texture; scene.environmentIntensity = env; g.dispose();
       }
       const c = renderer.domElement; c.setAttribute('aria-hidden', 'true');
@@ -53,6 +60,7 @@ export function stage(host, setup, { fov = 32, maxDpr = 1.5, shadows = false, en
       api = (await setup({ THREE, scene, camera, renderer, host, reduced, phone: innerWidth < 900, invalidate })) || {};
       size(); await renderer.compileAsync(scene, camera); if (dead) return; // shaders build in the background, so the page never freezes
       new ResizeObserver(size).observe(host);
+      if (!visible) { api.frame?.(0, 0); renderer.render(scene, camera); } // the first drawing is the slow one: do it before anyone is looking
       gsap.ticker.add(tick);
     } catch (e) { console.warn('3D unavailable, showing the poster:', e.message); fail('error'); }
   }
@@ -60,7 +68,10 @@ export function stage(host, setup, { fov = 32, maxDpr = 1.5, shadows = false, en
   if (saveData || off) { fail(off ? 'off' : 'save-data'); }
   else {
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; dirty = true; }, { rootMargin: '10%' }).observe(host);
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); boot(); } }, { rootMargin: near }); io.observe(host);
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) start(); }, { rootMargin: near }); io.observe(host);
+    let begun; const start = () => { io.disconnect(); return (begun ??= boot()); };
+    // With memory to spare, get ready while the visitor reads the top of the page: one scene at a time, only when the browser has nothing else to do
+    if (navigator.deviceMemory >= 4) { const idle = () => new Promise((go) => requestIdleCallback(go)); line = Promise.all([line, loaded]).then(idle).then(() => dead || start()); }
   }
   return { ready, invalidate, destroy() { dead = true; gsap.ticker.remove(tick); api.dispose?.(); renderer?.dispose(); renderer?.domElement.remove(); } };
 }

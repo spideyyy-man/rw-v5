@@ -116,3 +116,4 @@ html[lang=ta] .album__empty-line{line-height:1.35;letter-spacing:0}
 .is-filtered .event__head p{display:none}
 .is-filtered .event:has(.spread--beside){display:block}.is-filtered .event:has(.spread--beside) .event__head{margin-bottom:1.5rem}
 .opening__years{margin-top:var(--s-5)}.year__head h2{scroll-margin-top:calc(var(--head-h) + 5rem)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}

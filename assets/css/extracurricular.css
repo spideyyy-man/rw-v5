@@ -117,7 +117,7 @@ html[lang=ta] .live .kw{font-size:min(11vw,24svh);line-height:1.25;letter-spacin
 .list__ask{border-top:1px solid var(--line);padding-top:1.5rem;max-width:60ch}
 .list__national{margin-top:var(--s-8)}
 .list__national ul{margin-top:var(--s-5)}
-.list__national li{padding-block:var(--s-3);border-top:3px solid var(--blue);color:var(--blue);font:600 var(--t-1)/1.05 var(--f-display);letter-spacing:-.035em}
+.list__national li{padding-block:var(--s-3);position:relative;color:var(--blue);font:600 var(--t-1)/1.05 var(--f-display);letter-spacing:-.035em}
 html[lang=ta] .list__national li{line-height:1.35;letter-spacing:0;font-size:var(--t-2)}
 .endband .wrap{position:relative}
 
@@ -152,3 +152,4 @@ html[lang=ta] .list__national li{line-height:1.35;letter-spacing:0;font-size:var
 .dojo .strike figcaption{width:fit-content;max-width:calc(100vw - 2*var(--gutter));background:var(--white);color:var(--ink);padding:.4rem .75rem}
 .live .dojo .strike figcaption{margin-left:12%;padding-left:.75rem}
 @media (max-width:899px){.live .dojo .strike figcaption{margin-left:var(--gutter)}}
+.list__national li::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--blue);transform:scaleX(var(--on,1));transform-origin:left}

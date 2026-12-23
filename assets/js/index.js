@@ -99,7 +99,7 @@ function story() {
         let k = 0; while (k < 5 && s > tops[k + 1] - vh) k++;
         const m = k ? clamp((s - (tops[k] - vh)) / vh) : 1, q = s / vh, first = k === 0, last = k === 5;
 
-        if (k < 2) { const f = clamp((q - 0.4) / 2.2); clip.set(f); const pic = Math.round(f * (clip.frames - 1)) + (t < 20 ? Math.floor(t * 2) / 100 : 0); if (pic !== shown) { shown = pic; map.needsUpdate = true; } } // sending a picture to the GPU is slow: only when it changes, and twice a second while the film is still loading
+        if (k < 2) { const f = clamp((q - 0.4) / 2.2); clip.set(f); if (clip.drawn !== shown) { shown = clip.drawn; map.needsUpdate = true; } } // sending a picture to the GPU is slow: only when it changes
         const open = phone ? ease(q / 0.6) : 1; picture.visible = first && open > 0; picture.scale.set(view.w * open, view.h * open, 1); // on a narrow screen the waiting film is only a stray sliver, so it opens with the scroll
         slats.visible = !first; uFilm.value = k === 1 ? 1 - ease((m - 0.3) / 0.45) : 0;
         if (!first) forms.place(slats, k, m, h, t);
@@ -125,4 +125,10 @@ function story() {
 
   /* the four words arrive with the four rings */
   gsap.from('.whole__list li', { opacity: 0.15, x: -24, stagger: 1, duration: 1, ease: 'none', scrollTrigger: { trigger: '#whole', start: 'top 20%', end: '+=130%', scrub: 0.5 } });
+}
+
+/* the school in brief: pictures uncover, then the facts are ruled in one by one */
+if (!reduced) {
+  gsap.utils.toArray('.brief__pics img').forEach((im, i) => gsap.fromTo(im, { clipPath: i === 1 ? 'inset(0% 100% 0% 0%)' : 'inset(0% 0% 0% 100%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'power2.out', scrollTrigger: { trigger: im.closest('.photo'), start: 'top 95%', end: 'top 50%', scrub: 0.5 } }));
+  gsap.utils.toArray('.brief__list > div').forEach((d) => gsap.fromTo(d, { '--on': 0 }, { '--on': 1, ease: 'none', scrollTrigger: { trigger: d, start: 'top 95%', end: 'top 65%', scrub: 0.5 } }));
 }

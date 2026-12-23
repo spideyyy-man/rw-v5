@@ -18,23 +18,27 @@ gsap.matchMedia().add(MQ.motion, () => {
     .from('.tour__plan .line', { drawSVG: '0%', duration: 1.8, stagger: 0.22 }, 0.5);
 });
 // Walk in on film: scrolling plays one clip per stop, then wipes to the next.
-const walk = document.querySelector('.walk'), stops = [...walk.querySelectorAll('.walk__stop')], WIPE = 0.22;
+const walk = document.querySelector('.walk'), stops = [...walk.querySelectorAll('.walk__stop')], cards = [...walk.querySelectorAll('.walk__card')], WIPE = 0.22, ease = gsap.parseEase('power2.inOut'), on = (v) => ease(gsap.utils.clamp(0, 1, v));
 gsap.matchMedia().add(MQ.motion, () => {
   walk.classList.add('is-live');
-  let trigger; const clips = [], need = (i) => { // a clip downloads only when the visitor is about to reach it
+  const clips = [], need = (i) => { // a clip downloads only when the visitor is about to reach it
     if (!stops[i] || clips[i]) return; const c = stops[i].querySelector('canvas'); clips[i] = {};
-    film(c, c.dataset.film).then((f) => { clips[i] = f; show(trigger.progress); }).catch(() => {}); // the photograph underneath stays
+    film(c, c.dataset.film).then((f) => { clips[i] = f; show(state.p); }).catch(() => {}); // the photograph underneath stays
   };
   const show = (p) => {
     const at = p * stops.length;
     stops.forEach((s, i) => {
-      const k = i ? gsap.utils.clamp(0, 1, (at - i + WIPE) / WIPE) : 1; s.style.clipPath = `inset(0 0 0 ${(1 - k) * 100}%)`; s.style.visibility = k ? '' : 'hidden';
+      const last = i === stops.length - 1, k = i ? on((at - i + WIPE) / WIPE) : 1, gone = last ? 0 : on((at - i - 1 + WIPE) / WIPE);
+      s.style.clipPath = `inset(0 0 0 ${(1 - k) * 100}%)`; s.style.visibility = k ? '' : 'hidden';
+      s.firstElementChild.style.transform = `translateX(${(1 - k - gone) * 30}%)`; // the new place pushes the old one aside
+      const seen = (i ? on((at - i) / 0.12) : 1) - (last ? 0 : on((at - i - 1 + WIPE + 0.12) / 0.12)); // one card at a time: down before the push, up after it
+      cards[i].style.clipPath = `inset(${(1 - seen) * 100}% 0 0 0)`; cards[i].style.visibility = seen > 0 ? '' : 'hidden';
       clips[i]?.set?.(at - i + (i ? WIPE : 0));
     });
-    if (trigger?.isActive) { need(Math.floor(at)); need(Math.floor(at + 0.7)); }
+    if (st.isActive) { need(Math.floor(at)); need(Math.floor(at + 0.7)); }
   };
-  trigger = ScrollTrigger.create({ trigger: '.walk__run', start: 'top top', end: 'bottom bottom', onUpdate: (s) => show(s.progress) });
+  const state = { p: 0 }, st = gsap.to(state, { p: 1, ease: 'none', onUpdate: () => show(state.p), scrollTrigger: { trigger: '.walk__run', start: 'top top', end: 'bottom bottom', scrub: 0.5 } }).scrollTrigger;
   const near = ScrollTrigger.create({ trigger: walk, start: 'top 150%', once: true, onEnter: () => need(0) });
-  show(trigger.progress);
-  return () => { walk.classList.remove('is-live'); near.kill(); stops.forEach((s) => { s.style.clipPath = s.style.visibility = ''; }); };
+  show(state.p);
+  return () => { walk.classList.remove('is-live'); near.kill(); stops.forEach((s) => { s.style.clipPath = s.style.visibility = s.firstElementChild.style.transform = ''; }); cards.forEach((c) => { c.style.clipPath = c.style.visibility = ''; }); };
 });
